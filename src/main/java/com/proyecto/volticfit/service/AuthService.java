@@ -4,6 +4,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.proyecto.volticfit.dto.MessageResponseDTO;
+import com.proyecto.volticfit.dto.RefreshTokenResponseDTO;
 import com.proyecto.volticfit.dto.RegisterRequestDTO;
 import com.proyecto.volticfit.entity.Users;
 import com.proyecto.volticfit.repository.UsersRepository;
@@ -15,6 +16,9 @@ import lombok.RequiredArgsConstructor;
 public class AuthService {
     
     private final PasswordEncoder passwordEncoder;
+
+    private final JwtService jwtService;
+
     private final UsersRepository usersRepository;
 
     public MessageResponseDTO register (RegisterRequestDTO request) {
@@ -34,6 +38,20 @@ public class AuthService {
 
         return response;
     }
-    
-    
+
+      /**
+     * Este método es para el refresco del token
+     * @param token jwt viejo
+     * @return nuevo token
+     */
+    public RefreshTokenResponseDTO refreshToken(String token) {
+        String jwt = jwtService.refreshToken(token);
+        RefreshTokenResponseDTO response = new RefreshTokenResponseDTO();
+        response.setJwt(jwt);
+        return response;
+    }
 }
+
+    
+    
+

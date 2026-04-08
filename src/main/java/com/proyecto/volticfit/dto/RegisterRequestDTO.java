@@ -1,19 +1,21 @@
 package com.proyecto.volticfit.dto;
 
+import jakarta.annotation.Nonnull;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+
 import lombok.Data;
 
 @Data
 public class RegisterRequestDTO {
     
-    @NotNull(message = "El campo no puede ser nulo")
+    @Nonnull(message = "El campo no puede ser nulo")
     @NotBlank(message = "El campo es obligatorio")
     private String nombres;
 
-    @NotNull(message = "El campo no puede ser nulo")
+    @Nonnull(message = "El campo no puede ser nulo")
     @NotBlank(message = "El campo es obligatorio")
     private String apellidos;
 
