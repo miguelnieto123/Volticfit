@@ -48,6 +48,7 @@ public class AuthController {
         }
 
 }
+// refresh token endpoint, it will receive the old token in the Authorization header and return a new token if the old one is valid and not blacklisted
 
      @GetMapping("/refresh")
     public ResponseEntity<RefreshTokenResponseDTO> refreshToken(HttpServletRequest request) {
@@ -55,6 +56,7 @@ public class AuthController {
         if (autheader == null || !autheader.startsWith("Bearer ")) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
         }
+
 
         String token = autheader.substring(7);
 
